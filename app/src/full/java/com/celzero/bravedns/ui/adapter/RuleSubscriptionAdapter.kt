@@ -23,7 +23,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.celzero.bravedns.R
 import com.celzero.bravedns.databinding.ItemRuleSubscriptionBinding
 import com.celzero.bravedns.service.RuleSubscription
-import com.celzero.bravedns.util.UIUtils
+import androidx.core.content.ContextCompat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -107,9 +107,11 @@ class RuleSubscriptionAdapter(
 
         val color =
             when (sub.status) {
-                RuleSubscription.STATUS_OK -> UIUtils.fetchColor(ctx, R.attr.colorPositive)
-                RuleSubscription.STATUS_ERROR -> UIUtils.fetchColor(ctx, R.attr.colorNegative)
-                else -> UIUtils.fetchColor(ctx, R.attr.colorOnSurfaceVariant)
+                RuleSubscription.STATUS_OK ->
+                    ContextCompat.getColor(ctx, R.color.accentGood)
+                RuleSubscription.STATUS_ERROR ->
+                    ContextCompat.getColor(ctx, R.color.accentBad)
+                else -> ContextCompat.getColor(ctx, R.color.accentInfo)
             }
         holder.b.risStatus.setTextColor(color)
     }
