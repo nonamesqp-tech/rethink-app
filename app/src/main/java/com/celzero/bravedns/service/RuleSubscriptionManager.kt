@@ -55,7 +55,7 @@ object RuleSubscriptionManager {
     private const val CONNECT_TIMEOUT_SEC = 20L
     private const val READ_TIMEOUT_SEC = 90L
     private const val MAX_BODY_BYTES = 48L * 1024L * 1024L
-    private const val MAX_RULES_PER_SOURCE = 40_000
+    private const val MAX_RULES_PER_SOURCE = 200_000
     private const val MAX_INVALID_RATIO = 0.5
     private const val SHRINK_GUARD_RATIO = 0.5
     private const val MAX_LINE_LEN = 1024
