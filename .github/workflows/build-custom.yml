@@ -18,6 +18,14 @@ jobs:
           cache: gradle
       - name: chmod gradlew
         run: chmod +x gradlew
+      - name: Prepare fixed signing keystore
+        run: |
+          mkdir -p "$RUNNER_TEMP/ks"
+          base64 -d ci/rethink-ci.jks.b64 > "$RUNNER_TEMP/ks/rethink-ci.jks"
+          echo "CUSTOM_KS_FILE=$RUNNER_TEMP/ks/rethink-ci.jks" >> "$GITHUB_ENV"
+          echo "CUSTOM_KS_ALIAS=rethinkci" >> "$GITHUB_ENV"
+          echo "CUSTOM_KS_PASSWORD=rethinkci" >> "$GITHUB_ENV"
+          echo "CUSTOM_KS_STORE_PASSWORD=rethinkci" >> "$GITHUB_ENV"
       - name: Assemble websiteFull debug
         run: ./gradlew :app:assembleWebsiteFullDebug -PfirestackRepo=ossrh -PcustomAppIdSuffix=.custom --no-daemon --stacktrace
       - name: Upload APKs

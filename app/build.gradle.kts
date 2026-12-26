@@ -172,6 +172,14 @@ android {
             storeFile = System.getenv("IZZYONDROID_KS_FILE")?.let { file(it) }
             storePassword = System.getenv("IZZYONDROID_KS_PASSWORD")
         }
+        // FIXED keystore for the fork's own CI builds, so updates keep the same signature.
+        // Supplied via CUSTOM_KS_* env vars in .github/workflows/build-custom.yml
+        create("customDebug") {
+            keyAlias = System.getenv("CUSTOM_KS_ALIAS") ?: "rethinkci"
+            keyPassword = System.getenv("CUSTOM_KS_PASSWORD") ?: "rethinkci"
+            storeFile = System.getenv("CUSTOM_KS_FILE")?.let { file(it) }
+            storePassword = System.getenv("CUSTOM_KS_STORE_PASSWORD") ?: "rethinkci"
+        }
     }
 
     // https://developer.android.com/studio/build/configure-apk-splits
@@ -285,6 +293,9 @@ android {
                 versionNameSuffix = "-custom"
                 resValue("string", "app_name", "Rethink custom")
             }
+            signingConfig = signingConfigs.getByName("customDebug")
+                .takeIf { !System.getenv("CUSTOM_KS_FILE").isNullOrEmpty() }
+                ?: signingConfigs.getByName("debug")
         }
     }
 
