@@ -31,6 +31,15 @@ jobs:
       - name: Unit tests (rule subscription parser)
         if: always()
         run: ./gradlew :app:testWebsiteFullDebugUnitTest -PfirestackRepo=ossrh -PcustomAppIdSuffix=.custom --no-daemon --stacktrace --tests "com.celzero.bravedns.service.RuleSubscriptionParseTest"
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report-${{ github.run_number }}
+          path: |
+            app/build/reports/tests/**
+            app/build/test-results/**
+          if-no-files-found: warn
       - name: Upload APKs
         if: always()
         uses: actions/upload-artifact@v4

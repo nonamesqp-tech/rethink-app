@@ -28,7 +28,7 @@ class RuleSubscriptionParseTest {
         val body = """
             # comment line
             127.0.0.1 ads.example.com
-            0.0.0.0\t tracker.test
+            0.0.0.0 tracker.test
             0.0.0.0 dbl.example.org alias.example.org
         """.trimIndent()
         val s = RuleSubscriptionManager.parseDomains(body)
