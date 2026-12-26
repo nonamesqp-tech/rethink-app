@@ -275,6 +275,17 @@ android {
                 abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86_64"))
             }
         }
+
+        debug {
+            // custom fork: allow installing next to an already-installed upstream build
+            // ./gradlew :app:assembleWebsiteFullDebug -PcustomAppIdSuffix=.custom
+            val customSuffix = (project.findProperty("customAppIdSuffix") as String?)?.trim().orEmpty()
+            if (customSuffix.isNotEmpty()) {
+                applicationIdSuffix = customSuffix
+                versionNameSuffix = "-custom"
+                resValue("string", "app_name", "Rethink custom")
+            }
+        }
     }
 
     // fix: injectCrashlyticsBuildIds task has a buffer overflow bug

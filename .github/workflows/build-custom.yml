@@ -19,7 +19,7 @@ jobs:
       - name: chmod gradlew
         run: chmod +x gradlew
       - name: Assemble websiteFull debug
-        run: ./gradlew :app:assembleWebsiteFullDebug -PfirestackRepo=ossrh --no-daemon --stacktrace
+        run: ./gradlew :app:assembleWebsiteFullDebug -PfirestackRepo=ossrh -PcustomAppIdSuffix=.custom --no-daemon --stacktrace
       - name: Upload APKs
         if: always()
         uses: actions/upload-artifact@v4
