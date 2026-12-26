@@ -28,6 +28,9 @@ jobs:
           echo "CUSTOM_KS_STORE_PASSWORD=rethinkci" >> "$GITHUB_ENV"
       - name: Assemble websiteFull debug
         run: ./gradlew :app:assembleWebsiteFullDebug -PfirestackRepo=ossrh -PcustomAppIdSuffix=.custom --no-daemon --stacktrace
+      - name: Unit tests (rule subscription parser)
+        if: always()
+        run: ./gradlew :app:testWebsiteFullDebugUnitTest -PfirestackRepo=ossrh -PcustomAppIdSuffix=.custom --no-daemon --stacktrace --tests "com.celzero.bravedns.service.RuleSubscriptionParseTest"
       - name: Upload APKs
         if: always()
         uses: actions/upload-artifact@v4
