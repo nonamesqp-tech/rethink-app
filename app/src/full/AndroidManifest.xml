@@ -292,5 +292,11 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_provider_paths" />
         </provider>
-    </application>
+            <activity
+            android:name=".ui.activity.RuleSubscriptionsActivity"
+            android:exported="false"
+            android:finishOnTaskLaunch="true"
+            android:label="@string/rs_title" />
+
+</application>
 </manifest>

@@ -3304,4 +3304,38 @@
     <string name="welcome_perm_local_net_desc" translatable="true">Needed to route local network traffic and reach LAN devices</string>
     <string name="notif_dns_mode_lockdown_error" translatable="true">Cannot switch to DNS-only mode while VPN lockdown is enabled.</string>
     <string name="notif_dns_mode_proxy_error" translatable="true">Cannot switch to DNS-only mode while a proxy is active.</string>
+
+    <!-- remote rule subscriptions (custom fork) -->
+    <string name="rs_title" translatable="true">Rule subscriptions</string>
+    <string name="rs_open" translatable="true">Rule subscriptions</string>
+    <string name="rs_hint" translatable="true">Fetch a remote hosts / domain list on a schedule, validate it, and apply it as Universal domain BLOCK rules. Empty downloads, HTML error pages, malformed lines and sudden rule-count drops are rejected, so the last good version stays in place until the next successful update.</string>
+    <string name="rs_summary" translatable="true">%1$d of %2$d sources active · %3$d rules</string>
+    <string name="rs_refresh_all" translatable="true">Refresh now</string>
+    <string name="rs_refreshing" translatable="true">Refreshing…</string>
+    <string name="rs_refresh_done" translatable="true">Done: %1$d updated, %2$d failed</string>
+    <string name="rs_add" translatable="true">Add source</string>
+    <string name="rs_add_title" translatable="true">Add rule list</string>
+    <string name="rs_added" translatable="true">Source added</string>
+    <string name="rs_invalid_url" translatable="true">Enter a valid http(s) URL</string>
+    <string name="rs_empty" translatable="true">No rule sources yet.\nTap “Add source” to subscribe to a hosts or domain list.</string>
+    <string name="rs_name_hint" translatable="true">Name (optional)</string>
+    <string name="rs_url_hint" translatable="true">Rule list URL</string>
+    <string name="rs_format_hint" translatable="true">Supports hosts lines (0.0.0.0 ads.example.com), one domain per line, or adblock-style ||ads.example.com^</string>
+    <string name="rs_fetch_ok" translatable="true">Updated: %1$d rules</string>
+    <string name="rs_fetch_failed" translatable="true">Update failed: %1$s</string>
+    <string name="rs_status_ok" translatable="true">OK · %1$d rules</string>
+    <string name="rs_status_error" translatable="true">Error: %1$s</string>
+    <string name="rs_status_updating" translatable="true">Updating…</string>
+    <string name="rs_status_idle" translatable="true">Not fetched yet</string>
+    <string name="rs_last_updated" translatable="true">Last updated: %1$s</string>
+    <string name="rs_never_updated" translatable="true">Never updated</string>
+    <string name="rs_details_msg" translatable="true">URL: %1$s\n\nStatus: %2$s\nLast success: %3$s\nRejected lines: %4$d</string>
+    <string name="rs_delete" translatable="true">Delete</string>
+    <string name="rs_delete_title" translatable="true">Delete source</string>
+    <string name="rs_delete_confirm" translatable="true">Delete “%1$s”? Its %2$d imported rules are removed as well.</string>
+    <string name="rs_deleted" translatable="true">Source deleted</string>
+    <string name="rs_refresh_now" translatable="true">Refresh</string>
+    <string name="rs_close" translatable="true">Close</string>
+    <string name="rs_open_entry" translatable="true">Subscriptions</string>
+
 </resources>

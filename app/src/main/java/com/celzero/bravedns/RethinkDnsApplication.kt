@@ -21,6 +21,7 @@ import android.app.Application
 import android.content.pm.ApplicationInfo
 import android.os.StrictMode
 import com.celzero.bravedns.scheduler.EnhancedBugReport
+import com.celzero.bravedns.scheduler.RuleSubscriptionWorker
 import com.celzero.bravedns.scheduler.ScheduleManager
 import com.celzero.bravedns.scheduler.WorkScheduler
 import com.celzero.bravedns.service.PersistentState
@@ -95,6 +96,8 @@ class RethinkDnsApplication : Application(), Configuration.Provider {
         get<WorkScheduler>().scheduleDataUsageJob()
         get<WorkScheduler>().schedulePurgeConnectionsLog()
         get<WorkScheduler>().schedulePurgeConsoleLogs()
+        // custom fork: periodically refresh user-configured remote rule lists
+        RuleSubscriptionWorker.schedule(this)
     }
 
     private fun turnOnStrictMode() {

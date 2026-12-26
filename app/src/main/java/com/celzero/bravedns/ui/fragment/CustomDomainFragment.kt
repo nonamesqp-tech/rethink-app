@@ -16,6 +16,7 @@
 package com.celzero.bravedns.ui.fragment
 
 import android.content.Context
+import android.content.Intent
 import android.content.Context.INPUT_METHOD_SERVICE
 import android.os.Bundle
 import android.view.View
@@ -38,6 +39,7 @@ import com.celzero.bravedns.databinding.FragmentCustomDomainBinding
 import com.celzero.bravedns.service.DomainRulesManager
 import com.celzero.bravedns.service.EventLogger
 import com.celzero.bravedns.service.FirewallManager
+import com.celzero.bravedns.util.Logger
 import com.celzero.bravedns.ui.activity.CustomRulesActivity
 import com.celzero.bravedns.ui.bottomsheet.RulesImportBottomSheet
 import com.celzero.bravedns.util.Constants.Companion.INTENT_UID
@@ -222,6 +224,10 @@ class CustomDomainFragment :
         b.cdaAddFab.setOnClickListener { showAddDomainDialog() }
 
         b.cdaSearchDeleteIcon.setOnClickListener { showDomainRulesDeleteDialog() }
+
+        // opens the rule-subscription manager (present in the full flavour only; resolved by
+        // class name so that flavour variants without the screen simply report and continue)
+        b.cdaSubscribeBtn.setOnClickListener { openRuleSubscriptions() }
 
         // Import FAB is only shown on the Universal rules screen
         // (APP_SPECIFIC_RULES + UID_EVERYBODY); hidden on per-app and ALL_RULES screens.
@@ -454,6 +460,22 @@ class CustomDomainFragment :
 
         builder.setCancelable(true)
         builder.create().show()
+    }
+
+    private fun openRuleSubscriptions() {
+        val ctx = context ?: return
+        try {
+            val i =
+                Intent()
+                    .setClassName(
+                        ctx,
+                        "com.celzero.bravedns.ui.activity.RuleSubscriptionsActivity"
+                    )
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            ctx.startActivity(i)
+        } catch (e: Exception) {
+            Logger.e("CustomDomainFragment", "openRuleSubscriptions: ${e.message}", e)
+        }
     }
 
     private fun showImportRulesBottomSheet() {

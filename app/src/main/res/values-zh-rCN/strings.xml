@@ -1555,4 +1555,38 @@
     <string name="brbs_err_backup_zip_failed" translatable="true">无法打包备份归档文件。</string>
     <string name="brbs_err_backup_write_failed" translatable="true">无法将备份文件写入所选位置。</string>
     <string name="brbs_err_storage_full" translatable="true">可用存储空间不足，无法完成操作。</string>
+
+    <!-- remote rule subscriptions (custom fork) -->
+    <string name="rs_title" translatable="true">规则订阅</string>
+    <string name="rs_open" translatable="true">规则订阅</string>
+    <string name="rs_hint" translatable="true">按链接定时拉取远程 hosts / 域名列表，校验后作为「通用域名拦截规则」生效。空文件、HTML 报错页、格式错误过多、规则数骤降都会被判为无效并跳过，保留上一份可用规则，直到下次拉取成功。</string>
+    <string name="rs_summary" translatable="true">已启用 %1$d / %2$d 个来源 · 共 %3$d 条规则</string>
+    <string name="rs_refresh_all" translatable="true">立即刷新全部</string>
+    <string name="rs_refreshing" translatable="true">正在刷新…</string>
+    <string name="rs_refresh_done" translatable="true">完成：%1$d 个成功，%2$d 个失败</string>
+    <string name="rs_add" translatable="true">添加来源</string>
+    <string name="rs_add_title" translatable="true">添加规则链接</string>
+    <string name="rs_added" translatable="true">已添加来源</string>
+    <string name="rs_invalid_url" translatable="true">请输入有效的 http(s) 链接</string>
+    <string name="rs_empty" translatable="true">还没有规则来源。\n点「添加来源」订阅一份 hosts 或域名列表。</string>
+    <string name="rs_name_hint" translatable="true">名称（可留空）</string>
+    <string name="rs_url_hint" translatable="true">规则列表链接</string>
+    <string name="rs_format_hint" translatable="true">支持 hosts 行（0.0.0.0 ads.example.com）、一行一个域名、或 adblock 式 ||ads.example.com^</string>
+    <string name="rs_fetch_ok" translatable="true">已更新：%1$d 条规则</string>
+    <string name="rs_fetch_failed" translatable="true">更新失败：%1$s</string>
+    <string name="rs_status_ok" translatable="true">正常 · %1$d 条</string>
+    <string name="rs_status_error" translatable="true">失败：%1$s</string>
+    <string name="rs_status_updating" translatable="true">正在更新…</string>
+    <string name="rs_status_idle" translatable="true">尚未拉取</string>
+    <string name="rs_last_updated" translatable="true">上次更新：%1$s</string>
+    <string name="rs_never_updated" translatable="true">从未更新</string>
+    <string name="rs_details_msg" translatable="true">链接：%1$s\n\n状态：%2$s\n上次成功：%3$s\n被拒行数：%4$d</string>
+    <string name="rs_delete" translatable="true">删除</string>
+    <string name="rs_delete_title" translatable="true">删除来源</string>
+    <string name="rs_delete_confirm" translatable="true">删除「%1$s」？它导入的 %2$d 条规则会一并移除。</string>
+    <string name="rs_deleted" translatable="true">已删除来源</string>
+    <string name="rs_refresh_now" translatable="true">刷新</string>
+    <string name="rs_close" translatable="true">关闭</string>
+    <string name="rs_open_entry" translatable="true">订阅</string>
+
 </resources>
