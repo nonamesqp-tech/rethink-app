@@ -30,7 +30,7 @@ jobs:
         run: ./gradlew :app:assembleWebsiteFullRelease -PfirestackRepo=ossrh -PcustomAppIdSuffix=.custom --no-daemon --stacktrace
       - name: Unit tests (rule subscription parser)
         if: always()
-        run: ./gradlew :app:testWebsiteFullReleaseUnitTest -PfirestackRepo=ossrh -PcustomAppIdSuffix=.custom --no-daemon --stacktrace --tests "com.celzero.bravedns.service.RuleSubscriptionParseTest"
+        run: ./gradlew :app:testWebsiteFullDebugUnitTest -PfirestackRepo=ossrh -PcustomAppIdSuffix=.custom --no-daemon --stacktrace --tests "com.celzero.bravedns.service.RuleSubscriptionParseTest"
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4
