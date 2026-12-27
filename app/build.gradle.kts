@@ -50,6 +50,10 @@ val isIzzyBuild = providers.gradleProperty("izzyondroid")
 val isWebsiteDegoogled = isIzzyBuild ||
     (providers.gradleProperty("websiteDegoogled").orNull?.toBoolean() ?: false)
 
+// Pass -PcustomAppIdSuffix=.custom to install next to an upstream build. Applies to
+// both debug and release builds and pairs with the fixed-keystore customDebug config.
+val customAppIdSuffix = (project.findProperty("customAppIdSuffix") as String?)?.trim().orEmpty()
+
 // file-level so the reflective lookup stays outside the buildTypes scope
 fun findMethodByName(receiver: Any, name: String): Method? =
     receiver.javaClass.methods.firstOrNull { it.name == name }
@@ -255,6 +259,15 @@ android {
             // IzzyOnDroid builds ship as com.celzero.bravedns.izzy
             if (isIzzyBuild) {
                 applicationIdSuffix = ".izzy"
+            }
+            // custom fork: suffix + fixed keystore (same as the debug build)
+            if (customAppIdSuffix.isNotEmpty()) {
+                applicationIdSuffix = customAppIdSuffix
+                versionNameSuffix = "-custom"
+                resValue("string", "app_name", "Rethink custom")
+                signingConfigs.getByName("customDebug")
+                    .takeIf { !System.getenv("CUSTOM_KS_FILE").isNullOrEmpty() }
+                    ?.let { signingConfig = it }
             }
         }
         register("leakCanary") {

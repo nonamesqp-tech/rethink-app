@@ -68,3 +68,8 @@
 -keepattributes *Annotation*
 -keep class com.google.gson.** { *; }
 -keep class com.celzero.bravedns.data.FileTag { *; }
+
+# Custom fork: rule subscription models (Gson reflection) and WorkManager worker
+-keep class com.celzero.bravedns.service.RuleSubscription { *; }
+-keep class * extends com.google.gson.reflect.TypeToken { *; }
+-keep class com.celzero.bravedns.scheduler.RuleSubscriptionWorker { <init>(android.content.Context, androidx.work.WorkerParameters); }
